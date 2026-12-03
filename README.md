@@ -81,6 +81,8 @@ rust as the accent.
   second peach: Thump|line, Three|line, Tune|warp.
 - **Type:** a book serif (`--display`) for headings and the eyebrow, the system
   sans for everything you read or click, monospace for values and keys.
+  Bold sans headings are allowed too: Thumpline keeps them as part of its
+  brand. Pick one per app and use it throughout.
 - **Shape:** cards 12 px, fields 7 px, pill buttons on landing pages and bars.
 
 ## Contrast
