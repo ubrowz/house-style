@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House style</title>
+<meta name="theme-color" content="#2a2622">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a2622'/%3E%3Crect x='6' y='6.5' width='20' height='3.4' rx='1.7' fill='%23f4f1ea'/%3E%3Crect x='6' y='14.3' width='20' height='3.4' rx='1.7' fill='%23e9a27f'/%3E%3Crect x='6' y='22.1' width='20' height='3.4' rx='1.7' fill='%23f4f1ea'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* page-only layout for the style guide itself */
+  section{ padding:clamp(48px,8vw,88px) 0 0; }
+  section > .wrap > h2{ margin-bottom:8px; }
+  section > .wrap > .note{ max-width:var(--measure); margin-bottom:24px; }
+  .grid{ display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); }
+  .row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .pane{ padding:20px; border-radius:var(--r-card); }
+  .pane.dark{ background:var(--bar); }
+  .swatch{ border:1px solid var(--line); border-radius:var(--r-card); overflow:hidden; background:var(--panel); }
+  .swatch i{ display:block; height:64px; border-bottom:1px solid var(--line); }
+  .swatch div{ padding:9px 11px; font-size:.8125rem; line-height:1.4; }
+  .swatch b{ display:block; font-family:var(--mono); font-size:.8125rem; }
+  .swatch span{ color:var(--ink-2); }
+  .two{ display:grid; gap:14px; }
+  @media (min-width:820px){ .two{ grid-template-columns:1fr 1fr; } }
+  .typeline{ display:grid; gap:4px; padding:14px 0; border-top:1px solid var(--line-soft); }
+  .typeline .label{ margin-bottom:2px; }
+  .rule{ display:grid; grid-template-columns:110px 1fr; gap:6px 18px; padding:12px 0; border-top:1px solid var(--line-soft); }
+  .rule b{ font-family:var(--display); font-style:italic; font-weight:600; }
+  code{ font:.875em var(--mono); background:var(--panel-2); padding:1px 5px; border-radius:4px; }
+  .appdemo{ border:1px solid var(--line); border-radius:var(--r-card); overflow:hidden; box-shadow:var(--shadow); }
+  .appdemo .body{ display:grid; grid-template-columns:1fr; background:var(--bg); }
+  @media (min-width:760px){ .appdemo .body{ grid-template-columns:1fr 260px; } }
+  .appdemo .main{ padding:22px; }
+  .appdemo .side{ padding:14px; display:grid; gap:10px; align-content:start; border-left:1px solid var(--line); }
+  .fieldrow{ display:grid; grid-template-columns:70px 1fr; gap:8px; align-items:center; font-size:.875rem; }
+  .sheet svg{ width:100%; height:auto; display:block; }
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="col">
+      <div class="brand rise">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+          <rect class="tile" width="32" height="32" rx="7"/>
+          <rect class="ln" x="6" y="6.5" width="20" height="3.4" rx="1.7"/>
+          <rect class="hi" x="6" y="14.3" width="20" height="3.4" rx="1.7"/>
+          <rect class="ln" x="6" y="22.1" width="20" height="3.4" rx="1.7"/>
+        </svg>
+        <span style="color:inherit">House<span>style</span></span>
+      </div>
+      <p class="eyebrow rise">for Thumpline, Threeline, Thumpbox and whatever comes next</p>
+      <h1 class="rise" style="margin-top:14px">Espresso, warm paper,<br>and <span class="mark">one bold mark</span>.</h1>
+      <p class="lede rise" style="margin-top:24px">
+        Two files, <code style="background:var(--bar-seg);color:var(--bar-ink)">tokens.css</code> and
+        <code style="background:var(--bar-seg);color:var(--bar-ink)">components.css</code>, and this page showing every
+        piece. Dark mode follows the system; try the switch below.
+      </p>
+      <div class="row rise" style="margin-top:30px">
+        <a class="btn pill primary" href="#colours">See the colours</a>
+        <div class="seg" role="group" aria-label="Theme">
+          <button class="btn" data-theme-set="">Auto</button>
+          <button class="btn" data-theme-set="light">Light</button>
+          <button class="btn" data-theme-set="dark">Dark</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="colours">
+  <div class="wrap">
+    <h2>Colours</h2>
+    <p class="note">The values shown are those of the current theme: in dark mode the variables change underneath and the names stay the same.</p>
+    <div class="grid" id="swatches"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Type</h2>
+    <p class="note">A book serif for display and headings, the system sans for everything you read or click, monospace for values and keys.</p>
+    <div class="typeline"><span class="label">h1 · var(--display)</span><h1 style="font-size:2.6rem">What to play</h1></div>
+    <div class="typeline"><span class="label">h2</span><h2>Why both, and the names too</h2></div>
+    <div class="typeline"><span class="label">eyebrow</span><p class="eyebrow">for bass players — working songs out</p></div>
+    <div class="typeline"><span class="label">lede</span><p class="lede col">Staff and tab one above the other, with the note names underneath if you want them.</p></div>
+    <div class="typeline"><span class="label">body · var(--body)</span><p class="col">Put a 4 on the D string and Fis turns up underneath it. <a href="#">A link</a> uses the darker rust, and a key looks like <kbd>space</kbd>.</p></div>
+    <div class="typeline"><span class="label">note</span><p class="note">Open it to use it here and now.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Buttons</h2>
+    <p class="note">The same classes on paper and on the espresso. One primary per view.</p>
+    <div class="two">
+      <div class="pane card">
+        <span class="label">On paper</span>
+        <div class="row" style="margin-top:10px">
+          <button class="btn primary">Save</button>
+          <button class="btn">Open</button>
+          <button class="btn on">Snap</button>
+          <button class="btn ghost">Cancel</button>
+          <button class="btn sm">Small</button>
+          <button class="btn" disabled>Disabled</button>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <a class="btn pill primary" href="#">Open the editor</a>
+          <a class="btn pill ghost" href="#">Download</a>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <div class="seg"><button class="btn on">Edit</button><button class="btn">Practice</button></div>
+        </div>
+      </div>
+      <div class="pane band">
+        <span class="label">On the espresso (.bar, .band)</span>
+        <div class="row" style="margin-top:10px">
+          <button class="btn primary">Play</button>
+          <button class="btn">File</button>
+          <button class="btn on">Tab</button>
+          <button class="btn ghost">Ghost</button>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <a class="btn pill primary" href="#">Open the editor</a>
+          <a class="btn pill ghost" href="#">Download · 1 MB</a>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <div class="seg"><button class="btn on">Edit</button><button class="btn">Practice</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>An app</h2>
+    <p class="note">The espresso bar on top, warm paper below, cream cards in a side panel, music on white.</p>
+    <div class="appdemo">
+      <div class="bar">
+        <span class="brand">Three<span>line</span></span>
+        <div class="seg"><button class="btn on">Edit</button><button class="btn">Practice</button></div>
+        <span class="sep"></span>
+        <button class="btn">Open</button>
+        <button class="btn">Save</button>
+        <span class="spacer"></span>
+        <span class="muted" style="font-size:.8125rem">Saved</span>
+        <button class="btn primary">▶ Play</button>
+      </div>
+      <div class="body">
+        <div class="main">
+          <div class="sheet">
+            <svg viewBox="0 0 600 90" aria-label="A staff with a few notes">
+              <g stroke="#2a2622" stroke-width="1">
+                <line x1="10" y1="20" x2="590" y2="20"/><line x1="10" y1="32" x2="590" y2="32"/>
+                <line x1="10" y1="44" x2="590" y2="44"/><line x1="10" y1="56" x2="590" y2="56"/>
+                <line x1="10" y1="68" x2="590" y2="68"/>
+                <line x1="300" y1="20" x2="300" y2="68"/><line x1="588" y1="20" x2="588" y2="68" stroke-width="3"/>
+              </g>
+              <rect x="128" y="10" width="34" height="70" rx="4" fill="rgba(181,83,43,.18)"/>
+              <g fill="#2a2622">
+                <ellipse cx="80" cy="56" rx="7" ry="5"/><ellipse cx="145" cy="50" rx="7" ry="5"/>
+                <ellipse cx="210" cy="44" rx="7" ry="5"/><ellipse cx="260" cy="38" rx="7" ry="5"/>
+                <ellipse cx="360" cy="44" rx="7" ry="5"/><ellipse cx="430" cy="50" rx="7" ry="5"/>
+                <ellipse cx="500" cy="62" rx="7" ry="5"/>
+              </g>
+            </svg>
+          </div>
+          <p class="note" style="margin-top:12px">The playing note gets a rust tint; the sheet stays white in dark mode.</p>
+        </div>
+        <div class="side">
+          <div class="card">
+            <span class="label">Song</span>
+            <div style="display:grid;gap:7px">
+              <label class="fieldrow">Title <input class="field" value="Bourrée"></label>
+              <label class="fieldrow">Key
+                <select class="field"><option>E minor</option><option>G major</option></select></label>
+              <label class="fieldrow">Tempo <input class="field" type="range" min="40" max="200" value="100"></label>
+            </div>
+          </div>
+          <div class="card">
+            <span class="label">Options</span>
+            <label style="display:flex;gap:8px;font-size:.875rem"><input type="checkbox" checked> Note names</label>
+            <label style="display:flex;gap:8px;font-size:.875rem;margin-top:4px"><input type="checkbox"> Count-in</label>
+            <div class="row" style="margin-top:10px"><span class="badge">4/4</span><span class="badge">E standard</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Lists and plates</h2>
+    <div class="two" style="margin-top:20px">
+      <div class="plate">
+        <span class="label">.steps</span>
+        <ol class="steps" style="margin-top:12px">
+          <li>Type the progression</li><li>Get the bars</li><li>Work out the line</li>
+        </ol>
+      </div>
+      <div class="plate">
+        <span class="label">.dashes</span>
+        <ul class="dashes" style="margin-top:12px">
+          <li>Play from any note, or a selected passage.</li>
+          <li>It follows the repeats and the endings.</li>
+          <li>Loop four bars at 60% and bring them up to speed.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The rules</h2>
+    <p class="note">What the stylesheets can't say by themselves.</p>
+    <div class="col">
+      <div class="rule"><b>Espresso</b><span>The top bar of every app; on landing pages a hero band and a footer band, so a page starts and ends dark.</span></div>
+      <div class="rule"><b>Peach</b><span>Only on the espresso: the main button, the second half of the wordmark, the one highlighted phrase.</span></div>
+      <div class="rule"><b>Rust</b><span>On paper: fills, focus rings, step numbers, the playing note. Small text and links use the darker <code>--accent-ink</code>.</span></div>
+      <div class="rule"><b>One mark</b><span>One <code>.mark</code> per page, one primary button per view.</span></div>
+      <div class="rule"><b>White sheet</b><span>Music, charts and anything printed stay on white, also in dark mode.</span></div>
+      <div class="rule"><b>Wordmark</b><span>Bold, normal case, the name split in two: first part cream, second peach (<code>Three<span style="color:var(--accent)">line</span></code>).</span></div>
+      <div class="rule"><b>Contrast</b><span>Muted text (<code>--ink-2</code>) on paper is 4.3:1: fine from 15 px up, on cream cards it passes at any size.</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap row" style="justify-content:space-between;gap:20px">
+    <p class="note" style="max-width:48ch">The house style of the T-apps. Copy <a href="tokens.css">tokens.css</a> and
+      <a href="components.css">components.css</a> into a new app, or link them.</p>
+    <a class="btn pill primary" href="#colours">Back to the colours</a>
+  </div>
+</footer>
+
+<script>
+  // swatches, read from the live variables so they show the current theme
+  const SW = [
+    ["--bg","paper"],["--panel","cards"],["--panel-2","hover, inset"],["--line","borders"],
+    ["--ink","text"],["--ink-2","secondary text"],["--accent","rust"],["--accent-ink","small rust text"],
+    ["--accent-soft","tints, on"],["--bar","espresso bar"],["--bar-ink","text on the bar"],
+    ["--bar-mute","muted on the bar"],["--peach","the mark on dark"],["--ok","ok"],["--warn","warning"],["--bad","error"],
+  ];
+  function swatches(){
+    const cs = getComputedStyle(document.documentElement);
+    document.getElementById("swatches").innerHTML = SW.map(([v,what]) =>
+      `<div class="swatch"><i style="background:var(${v})"></i><div><b>${v}</b>${cs.getPropertyValue(v).trim()} <span>· ${what}</span></div></div>`
+    ).join("");
+  }
+  swatches();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", swatches);
+
+  // theme switch: auto follows the system
+  const btns = document.querySelectorAll("[data-theme-set]");
+  function setTheme(t){
+    if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+    btns.forEach(b => b.classList.toggle("on", b.dataset.themeSet === t));
+    swatches();
+  }
+  btns.forEach(b => b.addEventListener("click", () => setTheme(b.dataset.themeSet)));
+  setTheme("");
+</script>
+</body>
+</html>
